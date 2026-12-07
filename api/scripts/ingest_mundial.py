@@ -303,6 +303,7 @@ def collect(
     limit: int | None,
     skip: set[str] | None = None,
     refresh_calendar: bool = False,
+    only_date: tuple[int, int] | None = None,
     log=_log,
 ) -> list[dict]:
     """Crawl the monthly calendars, then every distinct ficha exactly once."""
@@ -342,6 +343,12 @@ def collect(
         for slug, dates in slug_dates.items()
         if slug not in skip
     ]
+    if only_date is not None:
+        pending = [
+            (slug, dates)
+            for slug, dates in pending
+            if only_date in dates
+        ]
     if limit is not None:
         pending = pending[:limit]
 
@@ -485,6 +492,12 @@ def main() -> int:
         help="Only fold the progress file into the JSON and the DB",
     )
     parser.add_argument(
+        "--date",
+        metavar="MM-DD",
+        default=None,
+        help="Capture only the fichas observed on that calendar date (e.g. 12-07)",
+    )
+    parser.add_argument(
         "--refresh-calendar",
         action="store_true",
         help="Ignore the cached monthly calendars and download them again",
@@ -503,12 +516,17 @@ def main() -> int:
         skip = done_slugs() if args.resume else set()
         fetcher = Fetcher(delay=args.delay, concurrency=args.concurrency)
         try:
+            only_date = None
+            if args.date:
+                month_text, day_text = args.date.split("-")
+                only_date = (int(month_text), int(day_text))
             collect(
                 fetcher,
                 args.year,
                 args.limit,
                 skip=skip,
                 refresh_calendar=args.refresh_calendar,
+                only_date=only_date,
             )
         except KeyboardInterrupt:
             print("Interrupted; progress is saved, rerun with --resume", file=sys.stderr)

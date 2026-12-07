@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from typing import Annotated
+import re
+import unicodedata
+from typing import Annotated, Iterable
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from sqlalchemy import or_, select
@@ -15,6 +17,66 @@ from app.schemas import DayDetail, DayList, DaySummary
 router = APIRouter(prefix="/days", tags=["days"])
 
 SessionDep = Annotated[Session, Depends(get_session)]
+
+# Words that carry no identity of their own: every second entry starts with "Día".
+_FILLER_WORDS = {
+    "dia",
+    "de",
+    "del",
+    "la",
+    "el",
+    "los",
+    "las",
+    "y",
+    "internacional",
+    "mundial",
+}
+
+
+def name_key(name: str) -> str:
+    """Normalise a day name so the same observance from two sources collapses.
+
+    ``Día de la Aviación Civil Internacional`` and ``Día Internacional de la
+    Aviación Civil`` both become ``aviacion civil``.
+    """
+    decomposed = unicodedata.normalize("NFKD", name)
+    ascii_only = decomposed.encode("ascii", "ignore").decode("ascii").lower()
+    words = [word for word in re.findall(r"[a-z0-9]+", ascii_only) if word not in _FILLER_WORDS]
+    return " ".join(words)
+
+
+def _richness(day: Day) -> tuple[int, int, int]:
+    return (
+        1 if day.why else 0,
+        1 if day.curiosities else 0,
+        len(day.summary or ""),
+    )
+
+
+def deduplicate(rows: Iterable[Day]) -> list[DaySummary]:
+    """Keep one entry per observance, preferring the record with real content.
+
+    Sources overlap on purpose (the UN gives authority, the Spanish catalog gives
+    the explanation), so the same day can arrive twice.
+    """
+    groups: dict[str, list[Day]] = {}
+    for row in rows:
+        groups.setdefault(name_key(row.name), []).append(row)
+
+    merged: list[DaySummary] = []
+    for group in groups.values():
+        if len(group) == 1:
+            merged.append(DaySummary.model_validate(group[0]))
+            continue
+
+        best = max(group, key=_richness)
+        summary = DaySummary.model_validate(best)
+        if any(row.official for row in group) and not summary.official:
+            summary = summary.model_copy(update={"official": True})
+        merged.append(summary)
+
+    merged.sort(key=lambda item: (item.month, item.day, item.name))
+    return merged
 
 
 def _ordered(statement):
@@ -35,8 +97,9 @@ def list_days(
     if official is not None:
         statement = statement.where(Day.official.is_(official))
 
-    items = session.scalars(_ordered(statement).limit(limit)).all()
-    return DayList(count=len(items), items=[DaySummary.model_validate(item) for item in items])
+    rows = session.scalars(_ordered(statement)).all()
+    items = deduplicate(rows)[:limit]
+    return DayList(count=len(items), items=items)
 
 
 @router.get("/by-date/{month}/{day}", response_model=DayList)
@@ -47,8 +110,9 @@ def days_by_date(
 ) -> DayList:
     """Return every commemorative day observed on a given calendar date."""
     date_key = f"{month:02d}-{day:02d}"
-    items = session.scalars(_ordered(select(Day).where(Day.date_key == date_key))).all()
-    return DayList(count=len(items), items=[DaySummary.model_validate(item) for item in items])
+    rows = session.scalars(_ordered(select(Day).where(Day.date_key == date_key))).all()
+    items = deduplicate(rows)
+    return DayList(count=len(items), items=items)
 
 
 @router.get("/search", response_model=DayList)
@@ -62,8 +126,9 @@ def search_days(
     statement = select(Day).where(
         or_(Day.name.ilike(pattern), Day.why.ilike(pattern), Day.summary.ilike(pattern))
     )
-    items = session.scalars(_ordered(statement).limit(limit)).all()
-    return DayList(count=len(items), items=[DaySummary.model_validate(item) for item in items])
+    rows = session.scalars(_ordered(statement)).all()
+    items = deduplicate(rows)[:limit]
+    return DayList(count=len(items), items=items)
 
 
 @router.get("/{day_id}", response_model=DayDetail)
@@ -72,4 +137,17 @@ def get_day(session: SessionDep, day_id: Annotated[int, Path(ge=1)]) -> DayDetai
     day = session.get(Day, day_id)
     if day is None:
         raise HTTPException(status_code=404, detail="Day not found")
-    return DayDetail.model_validate(day)
+
+    detail = DayDetail.model_validate(day)
+
+    # Keep the "official" badge consistent with the list endpoint, which merges
+    # overlapping sources and promotes the official flag for the whole group.
+    if not detail.official:
+        siblings = session.scalars(
+            select(Day).where(Day.date_key == day.date_key, Day.official.is_(True))
+        ).all()
+        key = name_key(day.name)
+        if any(name_key(sibling.name) == key for sibling in siblings):
+            detail = detail.model_copy(update={"official": True})
+
+    return detail

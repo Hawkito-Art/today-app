@@ -1,0 +1,1440 @@
+{
+  "source": "un",
+  "official": true,
+  "fetched_at": "2026-12-07T18:05:36+00:00",
+  "count": 179,
+  "days": [
+    {
+      "slug": "braille-day",
+      "name": "Día Mundial del Braille",
+      "date_key": "01-04",
+      "month": 1,
+      "day": 4,
+      "url": "https://www.un.org/es/observances/braille-day"
+    },
+    {
+      "slug": "education-day",
+      "name": "Día Internacional de la Educación",
+      "date_key": "01-24",
+      "month": 1,
+      "day": 24,
+      "url": "https://www.un.org/es/observances/education-day"
+    },
+    {
+      "slug": "clean-energy-day",
+      "name": "Día Internacional de la Energía Limpia",
+      "date_key": "01-26",
+      "month": 1,
+      "day": 26,
+      "url": "https://www.un.org/es/observances/clean-energy-day"
+    },
+    {
+      "slug": "peaceful-coexistence-day",
+      "name": "Día Internacional de la Coexistencia Pacífica",
+      "date_key": "01-28",
+      "month": 1,
+      "day": 28,
+      "url": "https://www.un.org/es/observances/peaceful-coexistence-day"
+    },
+    {
+      "slug": "interfaith-harmony-week",
+      "name": "Semana Mundial de la Armonía Interconfesional",
+      "date_key": "02-01",
+      "month": 2,
+      "day": 1,
+      "url": "https://www.un.org/es/observances/interfaith-harmony-week"
+    },
+    {
+      "slug": "world-wetlands-day",
+      "name": "Día Mundial de los Humedales",
+      "date_key": "02-02",
+      "month": 2,
+      "day": 2,
+      "url": "https://www.un.org/es/observances/world-wetlands-day"
+    },
+    {
+      "slug": "human-fraternity",
+      "name": "Día Internacional de la Fraternidad Humana",
+      "date_key": "02-04",
+      "month": 2,
+      "day": 4,
+      "url": "https://www.un.org/es/observances/human-fraternity"
+    },
+    {
+      "slug": "female-genital-mutilation-day",
+      "name": "Día Internacional de Tolerancia Cero con la Mutilación Genital Femenina",
+      "date_key": "02-06",
+      "month": 2,
+      "day": 6,
+      "url": "https://www.un.org/es/observances/female-genital-mutilation-day"
+    },
+    {
+      "slug": "arabian-leopard-day",
+      "name": "Día Internacional del Leopardo Árabe",
+      "date_key": "02-10",
+      "month": 2,
+      "day": 10,
+      "url": "https://www.un.org/es/observances/arabian-leopard-day"
+    },
+    {
+      "slug": "prevention-extremism-when-conducive-terrorism-day",
+      "name": "Día Internacional para la Prevención del Extremismo Violento cuando Conduzca al Terrorismo",
+      "date_key": "02-12",
+      "month": 2,
+      "day": 12,
+      "url": "https://www.un.org/es/observances/prevention-extremism-when-conducive-terrorism-day"
+    },
+    {
+      "slug": "radio-day",
+      "name": "Día Mundial de la Radio",
+      "date_key": "02-13",
+      "month": 2,
+      "day": 13,
+      "url": "https://www.un.org/es/observances/radio-day"
+    },
+    {
+      "slug": "tourism-resilience-day",
+      "name": "Día Mundial de la Resiliencia del Turismo",
+      "date_key": "02-17",
+      "month": 2,
+      "day": 17,
+      "url": "https://www.un.org/es/observances/tourism-resilience-day"
+    },
+    {
+      "slug": "social-justice-day",
+      "name": "Día Mundial de la Justicia Social",
+      "date_key": "02-20",
+      "month": 2,
+      "day": 20,
+      "url": "http://www.un.org/es/observances/social-justice-day"
+    },
+    {
+      "slug": "mother-language-day",
+      "name": "Día Internacional de la Lengua Materna",
+      "date_key": "02-21",
+      "month": 2,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/mother-language-day"
+    },
+    {
+      "slug": "seagrass-day",
+      "name": "Día Mundial de los Pastos Marinos",
+      "date_key": "03-01",
+      "month": 3,
+      "day": 1,
+      "url": "https://www.un.org/es/observances/seagrass-day"
+    },
+    {
+      "slug": "world-wildlife-day",
+      "name": "Día Mundial de la Vida Silvestre",
+      "date_key": "03-03",
+      "month": 3,
+      "day": 3,
+      "url": "https://www.un.org/es/observances/world-wildlife-day"
+    },
+    {
+      "slug": "disarmament-non-proliferation-awareness-day",
+      "name": "Día Internacional para Concienciar sobre el Desarme y la No Proliferación",
+      "date_key": "03-05",
+      "month": 3,
+      "day": 5,
+      "url": "https://www.un.org/es/observances/disarmament-non-proliferation-awareness-day"
+    },
+    {
+      "slug": "womens-day",
+      "name": "Día Internacional de la Mujer",
+      "date_key": "03-08",
+      "month": 3,
+      "day": 8,
+      "url": "https://www.un.org/es/observances/womens-day"
+    },
+    {
+      "slug": "women-judges-day",
+      "name": "Día Internacional de las Juezas",
+      "date_key": "03-10",
+      "month": 3,
+      "day": 10,
+      "url": "https://www.un.org/es/observances/women-judges-day"
+    },
+    {
+      "slug": "anti-islamophobia-day",
+      "name": "Día Internacional para Combatir la Islamofobia",
+      "date_key": "03-15",
+      "month": 3,
+      "day": 15,
+      "url": "https://www.un.org/es/observances/anti-islamophobia-day"
+    },
+    {
+      "slug": "happiness-day",
+      "name": "Día Internacional de la Felicidad",
+      "date_key": "03-20",
+      "month": 3,
+      "day": 20,
+      "url": "https://www.un.org/es/observances/happiness-day"
+    },
+    {
+      "slug": "french-language-day",
+      "name": "Día de la lengua francesa",
+      "date_key": "03-20",
+      "month": 3,
+      "day": 20,
+      "url": "https://www.un.org/fr/observances/french-language-day/"
+    },
+    {
+      "slug": "end-racism-day",
+      "name": "Día Internacional de la Eliminación de la Discriminación Racial",
+      "date_key": "03-21",
+      "month": 3,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/end-racism-day"
+    },
+    {
+      "slug": "international-nowruz-day",
+      "name": "Día Internacional del Novruz",
+      "date_key": "03-21",
+      "month": 3,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/international-nowruz-day"
+    },
+    {
+      "slug": "world-day-glaciers",
+      "name": "Día Mundial de los Glaciares",
+      "date_key": "03-21",
+      "month": 3,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/world-day-glaciers"
+    },
+    {
+      "slug": "down-syndrome-day",
+      "name": "Día Mundial del Síndrome de Down",
+      "date_key": "03-21",
+      "month": 3,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/down-syndrome-day"
+    },
+    {
+      "slug": "water-day",
+      "name": "Día Mundial del Agua",
+      "date_key": "03-22",
+      "month": 3,
+      "day": 22,
+      "url": "https://www.un.org/es/observances/water-day/"
+    },
+    {
+      "slug": "right-to-truth-day",
+      "name": "Día Internacional del Derecho a la Verdad en relación con Violaciones Graves de los Derechos Humanos y de la Dignidad de las Víctimas",
+      "date_key": "03-24",
+      "month": 3,
+      "day": 24,
+      "url": "https://www.un.org/es/observances/right-to-truth-day"
+    },
+    {
+      "slug": "detained-staff-day",
+      "name": "Día internacional de Solidaridad con los miembros del personal detenidos o desaparecidos",
+      "date_key": "03-25",
+      "month": 3,
+      "day": 25,
+      "url": "https://www.un.org/es/observances/detained-staff-day"
+    },
+    {
+      "slug": "zero-waste-day",
+      "name": "Día Internacional de Cero Desechos",
+      "date_key": "03-30",
+      "month": 3,
+      "day": 30,
+      "url": "https://www.un.org/es/observances/zero-waste-day"
+    },
+    {
+      "slug": "autism-day",
+      "name": "Día Mundial de Concienciación sobre el Autismo",
+      "date_key": "04-02",
+      "month": 4,
+      "day": 2,
+      "url": "https://www.un.org/es/observances/autism-day"
+    },
+    {
+      "slug": "mine-awareness-day",
+      "name": "Día Internacional de información sobre el peligro de las minas y de asistencia para las actividades relativas a las minas",
+      "date_key": "04-04",
+      "month": 4,
+      "day": 4,
+      "url": "https://www.un.org/es/observances/mine-awareness-day"
+    },
+    {
+      "slug": "conscience-day",
+      "name": "Día Internacional de la Conciencia",
+      "date_key": "04-05",
+      "month": 4,
+      "day": 5,
+      "url": "https://www.un.org/es/observances/conscience-day"
+    },
+    {
+      "slug": "sport-day",
+      "name": "Día Internacional del Deporte para el Desarrollo y la Paz",
+      "date_key": "04-06",
+      "month": 4,
+      "day": 6,
+      "url": "https://www.un.org/es/observances/sport-day"
+    },
+    {
+      "slug": "human-spaceflight-day",
+      "name": "Día Internacional de los Vuelos Espaciales Tripulados",
+      "date_key": "04-12",
+      "month": 4,
+      "day": 12,
+      "url": "https://www.un.org/es/observances/human-spaceflight-day"
+    },
+    {
+      "slug": "creativity-and-innovation-day",
+      "name": "Día Mundial de la Creatividad y la Innovación",
+      "date_key": "04-21",
+      "month": 4,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/creativity-and-innovation-day"
+    },
+    {
+      "slug": "earth-day",
+      "name": "Día Internacional de la Madre Tierra",
+      "date_key": "04-22",
+      "month": 4,
+      "day": 22,
+      "url": "https://www.un.org/es/observances/earth-day"
+    },
+    {
+      "slug": "spanish-language-day",
+      "name": "Día del Idioma Español en las Naciones Unidas",
+      "date_key": "04-23",
+      "month": 4,
+      "day": 23,
+      "url": "https://www.un.org/es/observances/spanish-language-day"
+    },
+    {
+      "slug": "Multilateralism-for-Peace-day",
+      "name": "Día Internacional del Multilateralismo y la Diplomacia para la Paz",
+      "date_key": "04-24",
+      "month": 4,
+      "day": 24,
+      "url": "https://www.un.org/es/observances/Multilateralism-for-Peace-day"
+    },
+    {
+      "slug": "delegates-day",
+      "name": "Día Internacional del Delegado",
+      "date_key": "04-25",
+      "month": 4,
+      "day": 25,
+      "url": "https://www.un.org/es/observances/delegates-day"
+    },
+    {
+      "slug": "chernobyl-remembrance-day",
+      "name": "Día Internacional de Recordación del Desastre de Chernóbyl",
+      "date_key": "04-26",
+      "month": 4,
+      "day": 26,
+      "url": "https://www.un.org/es/observances/chernobyl-remembrance-day"
+    },
+    {
+      "slug": "work-safety-day",
+      "name": "Día Mundial de la Seguridad y Salud en el Trabajo",
+      "date_key": "04-28",
+      "month": 4,
+      "day": 28,
+      "url": "https://www.un.org/es/observances/work-safety-day"
+    },
+    {
+      "slug": "earthquake-victims-day",
+      "name": "Día Internacional en Memoria de las Víctimas de Terremotos",
+      "date_key": "04-29",
+      "month": 4,
+      "day": 29,
+      "url": "https://www.un.org/es/observances/earthquake-victims-day"
+    },
+    {
+      "slug": "jazz-day",
+      "name": "Día Internacional del Jazz",
+      "date_key": "04-30",
+      "month": 4,
+      "day": 30,
+      "url": "https://www.un.org/es/observances/jazz-day"
+    },
+    {
+      "slug": "vesak-day",
+      "name": "Día de Vesak",
+      "date_key": "05-01",
+      "month": 5,
+      "day": 1,
+      "url": "https://www.un.org/es/observances/vesak-day"
+    },
+    {
+      "slug": "tuna-day",
+      "name": "Día Mundial del Atún",
+      "date_key": "05-02",
+      "month": 5,
+      "day": 2,
+      "url": "https://www.un.org/es/observances/tuna-day"
+    },
+    {
+      "slug": "press-freedom-day",
+      "name": "Día Mundial de la Libertad de Prensa",
+      "date_key": "05-03",
+      "month": 5,
+      "day": 3,
+      "url": "https://www.un.org/es/observances/press-freedom-day"
+    },
+    {
+      "slug": "argania-day",
+      "name": "Día Internacional de los Arganes",
+      "date_key": "05-10",
+      "month": 5,
+      "day": 10,
+      "url": "https://www.un.org/es/observances/argania-day"
+    },
+    {
+      "slug": "international-day-of-families",
+      "name": "Día Internacional de las Familias",
+      "date_key": "05-15",
+      "month": 5,
+      "day": 15,
+      "url": "https://www.un.org/es/observances/international-day-of-families"
+    },
+    {
+      "slug": "living-in-peace-day",
+      "name": "Día Internacional de la Convivencia en Paz",
+      "date_key": "05-16",
+      "month": 5,
+      "day": 16,
+      "url": "https://www.un.org/es/observances/living-in-peace-day"
+    },
+    {
+      "slug": "telecommunication-day",
+      "name": "Día Mundial de las Telecomunicaciones y la Sociedad de la Información",
+      "date_key": "05-17",
+      "month": 5,
+      "day": 17,
+      "url": "https://www.un.org/es/observances/telecommunication-day"
+    },
+    {
+      "slug": "fair-play-day",
+      "name": "Día Mundial del Juego Limpio",
+      "date_key": "05-19",
+      "month": 5,
+      "day": 19,
+      "url": "https://www.un.org/es/observances/fair-play-day"
+    },
+    {
+      "slug": "bee-day",
+      "name": "Día Mundial de las Abejas",
+      "date_key": "05-20",
+      "month": 5,
+      "day": 20,
+      "url": "https://www.un.org/es/observances/bee-day"
+    },
+    {
+      "slug": "tea-day",
+      "name": "Día Internacional del Té",
+      "date_key": "05-21",
+      "month": 5,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/tea-day"
+    },
+    {
+      "slug": "cultural-diversity-day",
+      "name": "Día Mundial de la Diversidad Cultural para el Diálogo y el Desarrollo",
+      "date_key": "05-21",
+      "month": 5,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/cultural-diversity-day"
+    },
+    {
+      "slug": "biological-diversity-day",
+      "name": "Día Internacional de la Diversidad Biológica",
+      "date_key": "05-22",
+      "month": 5,
+      "day": 22,
+      "url": "https://www.un.org/es/observances/biological-diversity-day"
+    },
+    {
+      "slug": "end-fistula-day",
+      "name": "Día Internacional para la Erradicación de la Fístula Obstétrica",
+      "date_key": "05-23",
+      "month": 5,
+      "day": 23,
+      "url": "https://www.un.org/es/observances/end-fistula-day"
+    },
+    {
+      "slug": "non-self-governing-week",
+      "name": "Semana de Solidaridad con los pueblos de los territorios no autónomos",
+      "date_key": "05-25",
+      "month": 5,
+      "day": 25,
+      "url": "https://www.un.org/es/observances/non-self-governing-week"
+    },
+    {
+      "slug": "peacekeepers-day",
+      "name": "Día Internacional del Personal de Paz de las Naciones Unidas",
+      "date_key": "05-29",
+      "month": 5,
+      "day": 29,
+      "url": "https://www.un.org/es/observances/peacekeepers-day"
+    },
+    {
+      "slug": "parents-day",
+      "name": "Día Mundial de las Madres y los Padres",
+      "date_key": "06-01",
+      "month": 6,
+      "day": 1,
+      "url": "https://www.un.org/es/observances/parents-day"
+    },
+    {
+      "slug": "bicycle-day",
+      "name": "Día Mundial de la Bicicleta",
+      "date_key": "06-03",
+      "month": 6,
+      "day": 3,
+      "url": "https://www.un.org/es/observances/bicycle-day"
+    },
+    {
+      "slug": "child-victim-day",
+      "name": "Día Internacional de los Niños Víctimas Inocentes de Agresión",
+      "date_key": "06-04",
+      "month": 6,
+      "day": 4,
+      "url": "https://www.un.org/es/observances/child-victim-day"
+    },
+    {
+      "slug": "end-illegal-fishing-day",
+      "name": "Día Internacional de la Lucha contra la Pesca Ilegal, No Declarada y No Reglamentada",
+      "date_key": "06-05",
+      "month": 6,
+      "day": 5,
+      "url": "https://www.un.org/es/observances/end-illegal-fishing-day"
+    },
+    {
+      "slug": "environment-day",
+      "name": "Día Mundial del Medio Ambiente",
+      "date_key": "06-05",
+      "month": 6,
+      "day": 5,
+      "url": "https://www.un.org/es/observances/environment-day"
+    },
+    {
+      "slug": "russian-language-day",
+      "name": "Día de la lengua rusa",
+      "date_key": "06-06",
+      "month": 6,
+      "day": 6,
+      "url": "https://www.un.org/ru/observances/russian-language-day"
+    },
+    {
+      "slug": "food-safety-day",
+      "name": "Día Mundial de la Inocuidad de los Alimentos",
+      "date_key": "06-07",
+      "month": 6,
+      "day": 7,
+      "url": "https://www.un.org/es/observances/food-safety-day"
+    },
+    {
+      "slug": "oceans-day",
+      "name": "Día Mundial de los Océanos",
+      "date_key": "06-08",
+      "month": 6,
+      "day": 8,
+      "url": "https://www.un.org/es/observances/oceans-day"
+    },
+    {
+      "slug": "international-day-for-dialogue-among-civilizations",
+      "name": "Día Internacional para el Diálogo entre Civilizaciones",
+      "date_key": "06-10",
+      "month": 6,
+      "day": 10,
+      "url": "https://www.un.org/es/observances/international-day-for-dialogue-among-civilizations"
+    },
+    {
+      "slug": "international-day-of-play",
+      "name": "Día Internacional del Juego",
+      "date_key": "06-11",
+      "month": 6,
+      "day": 11,
+      "url": "https://www.un.org/es/observances/international-day-of-play"
+    },
+    {
+      "slug": "World-Day-Against-Child-Labour",
+      "name": "Día Mundial contra el Trabajo Infantil",
+      "date_key": "06-12",
+      "month": 6,
+      "day": 12,
+      "url": "https://www.un.org/es/observances/World-Day-Against-Child-Labour"
+    },
+    {
+      "slug": "albinism-day",
+      "name": "Día Internacional de Sensibilización sobre el Albinismo",
+      "date_key": "06-13",
+      "month": 6,
+      "day": 13,
+      "url": "https://www.un.org/es/observances/albinism-day"
+    },
+    {
+      "slug": "elder-abuse-awareness-day",
+      "name": "Día Mundial de Toma de Conciencia de Abuso y Maltrato en la Vejez",
+      "date_key": "06-15",
+      "month": 6,
+      "day": 15,
+      "url": "https://www.un.org/es/observances/elder-abuse-awareness-day"
+    },
+    {
+      "slug": "remittances-day",
+      "name": "Día Internacional de las Remesas Familiares",
+      "date_key": "06-16",
+      "month": 6,
+      "day": 16,
+      "url": "https://www.un.org/es/observances/remittances-day"
+    },
+    {
+      "slug": "desertification-day",
+      "name": "Día Mundial de Lucha contra la Desertificación",
+      "date_key": "06-17",
+      "month": 6,
+      "day": 17,
+      "url": "https://www.un.org/es/observances/desertification-day"
+    },
+    {
+      "slug": "countering-hate-speech",
+      "name": "Día Internacional para Contrarrestar el Discurso de Odio",
+      "date_key": "06-18",
+      "month": 6,
+      "day": 18,
+      "url": "https://www.un.org/es/observances/countering-hate-speech"
+    },
+    {
+      "slug": "sustainable-gastronomy-day",
+      "name": "Día de la Gastronomía Sostenible",
+      "date_key": "06-18",
+      "month": 6,
+      "day": 18,
+      "url": "https://www.un.org/es/observances/sustainable-gastronomy-day"
+    },
+    {
+      "slug": "end-sexual-violence-in-conflict-day",
+      "name": "Día Internacional para la Eliminación de la Violencia Sexual en los Conflictos",
+      "date_key": "06-19",
+      "month": 6,
+      "day": 19,
+      "url": "https://www.un.org/es/observances/end-sexual-violence-in-conflict-day"
+    },
+    {
+      "slug": "refugee-day",
+      "name": "Día Mundial de los Refugiados",
+      "date_key": "06-20",
+      "month": 6,
+      "day": 20,
+      "url": "https://www.un.org/es/observances/refugee-day"
+    },
+    {
+      "slug": "solstice-day",
+      "name": "Día Internacional de la Celebración del Solsticio",
+      "date_key": "06-21",
+      "month": 6,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/solstice-day"
+    },
+    {
+      "slug": "yoga-day",
+      "name": "Día Internacional del Yoga",
+      "date_key": "06-21",
+      "month": 6,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/yoga-day"
+    },
+    {
+      "slug": "widows-day",
+      "name": "Día Internacional de las Viudas",
+      "date_key": "06-23",
+      "month": 6,
+      "day": 23,
+      "url": "https://www.un.org/es/observances/widows-day"
+    },
+    {
+      "slug": "public-service-day",
+      "name": "Día de las Naciones Unidas para la Administración Pública",
+      "date_key": "06-23",
+      "month": 6,
+      "day": 23,
+      "url": "https://www.un.org/es/observances/public-service-day"
+    },
+    {
+      "slug": "women-in-diplomacy-day",
+      "name": "Día Internacional de las Mujeres en la Diplomacia",
+      "date_key": "06-24",
+      "month": 6,
+      "day": 24,
+      "url": "https://www.un.org/es/observances/women-in-diplomacy-day"
+    },
+    {
+      "slug": "end-drug-abuse-day",
+      "name": "Día Internacional de la Lucha contra el Uso Indebido y el Tráfico Ilícito de Drogas",
+      "date_key": "06-26",
+      "month": 6,
+      "day": 26,
+      "url": "https://www.un.org/es/observances/end-drug-abuse-day"
+    },
+    {
+      "slug": "torture-victims-day",
+      "name": "Día Internacional en Apoyo de las Víctimas de la Tortura",
+      "date_key": "06-26",
+      "month": 6,
+      "day": 26,
+      "url": "https://www.un.org/es/observances/torture-victims-day"
+    },
+    {
+      "slug": "deafblindness-day",
+      "name": "Día Internacional de la Sordoceguera",
+      "date_key": "06-27",
+      "month": 6,
+      "day": 27,
+      "url": "https://www.un.org/es/observances/deafblindness-day"
+    },
+    {
+      "slug": "micro-small-medium-businesses-day",
+      "name": "Día de las Microempresas y las Pequeñas y Medianas Empresa",
+      "date_key": "06-27",
+      "month": 6,
+      "day": 27,
+      "url": "https://www.un.org/es/observances/micro-small-medium-businesses-day"
+    },
+    {
+      "slug": "tropics-day",
+      "name": "Día Internacional de los Trópicos",
+      "date_key": "06-29",
+      "month": 6,
+      "day": 29,
+      "url": "https://www.un.org/es/observances/tropics-day"
+    },
+    {
+      "slug": "cooperatives-day",
+      "name": "Día Internacional de las Cooperativas",
+      "date_key": "07-06",
+      "month": 7,
+      "day": 6,
+      "url": "https://www.un.org/es/observances/cooperatives-day"
+    },
+    {
+      "slug": "rural-development-day",
+      "name": "Día Mundial del Desarrollo Rural",
+      "date_key": "07-06",
+      "month": 7,
+      "day": 6,
+      "url": "https://www.un.org/es/observances/rural-development-day"
+    },
+    {
+      "slug": "kiswahili-day",
+      "name": "Día Mundial de la Lengua Kiswahili",
+      "date_key": "07-07",
+      "month": 7,
+      "day": 7,
+      "url": "https://www.un.org/es/observances/kiswahili-day"
+    },
+    {
+      "slug": "srebrenica-genocide-commemoration-day",
+      "name": "Día Internacional de Reflexión y Conmemoración del Genocidio de Srebrenica de 1995",
+      "date_key": "07-11",
+      "month": 7,
+      "day": 11,
+      "url": "https://www.un.org/es/observances/srebrenica-genocide-commemoration-day"
+    },
+    {
+      "slug": "horse-day",
+      "name": "Día Mundial del Caballo",
+      "date_key": "07-11",
+      "month": 7,
+      "day": 11,
+      "url": "https://www.un.org/es/observances/horse-day"
+    },
+    {
+      "slug": "hope-day",
+      "name": "Día Internacional de la Esperanza",
+      "date_key": "07-12",
+      "month": 7,
+      "day": 12,
+      "url": "https://www.un.org/es/observances/hope-day"
+    },
+    {
+      "slug": "day-of-combating-sand-and-dust-storms",
+      "name": "Día Internacional de la Lucha contra las Tormentas de Arena y Polvo",
+      "date_key": "07-12",
+      "month": 7,
+      "day": 12,
+      "url": "https://www.un.org/es/observances/day-of-combating-sand-and-dust-storms"
+    },
+    {
+      "slug": "world-youth-skills-day",
+      "name": "Día Mundial de las Habilidades de la Juventud",
+      "date_key": "07-15",
+      "month": 7,
+      "day": 15,
+      "url": "https://www.un.org/es/observances/world-youth-skills-day"
+    },
+    {
+      "slug": "world-chess-day",
+      "name": "Día Mundial del Ajedrez",
+      "date_key": "07-20",
+      "month": 7,
+      "day": 20,
+      "url": "https://www.un.org/es/observances/world-chess-day"
+    },
+    {
+      "slug": "women-girls-african-descent",
+      "name": "Día Internacional de las Mujeres y Niñas Afrodescendientes",
+      "date_key": "07-25",
+      "month": 7,
+      "day": 25,
+      "url": "https://www.un.org/es/observances/women-girls-african-descent"
+    },
+    {
+      "slug": "judicial-well-being",
+      "name": "Día Internacional para el Bienestar Judicial",
+      "date_key": "07-25",
+      "month": 7,
+      "day": 25,
+      "url": "https://www.un.org/es/observances/judicial-well-being"
+    },
+    {
+      "slug": "drowning-prevention-day",
+      "name": "Día Mundial para la Prevención de los Ahogamientos",
+      "date_key": "07-25",
+      "month": 7,
+      "day": 25,
+      "url": "https://www.un.org/es/observances/drowning-prevention-day"
+    },
+    {
+      "slug": "friendship-day",
+      "name": "Día Internacional de la Amistad",
+      "date_key": "07-30",
+      "month": 7,
+      "day": 30,
+      "url": "https://www.un.org/es/observances/friendship-day"
+    },
+    {
+      "slug": "end-human-trafficking-day",
+      "name": "Día Mundial contra la Trata",
+      "date_key": "07-30",
+      "month": 7,
+      "day": 30,
+      "url": "https://www.un.org/es/observances/end-human-trafficking-day"
+    },
+    {
+      "slug": "landlocked-developing-countries-day",
+      "name": "Día Internacional de Concienciación sobre las Necesidades y los Desafíos Especiales de Desarrollo de los Países en Desarrollo sin Litoral",
+      "date_key": "08-06",
+      "month": 8,
+      "day": 6,
+      "url": "https://www.un.org/es/observances/landlocked-developing-countries-day"
+    },
+    {
+      "slug": "steelpan-day",
+      "name": "Día Mundial de los Tambores Metálicos",
+      "date_key": "08-11",
+      "month": 8,
+      "day": 11,
+      "url": "https://www.un.org/es/observances/steelpan-day"
+    },
+    {
+      "slug": "humanitarian-day",
+      "name": "Día Mundial de la Asistencia Humanitaria",
+      "date_key": "08-19",
+      "month": 8,
+      "day": 19,
+      "url": "https://www.un.org/es/observances/humanitarian-day"
+    },
+    {
+      "slug": "terrorism-victims-day",
+      "name": "Día Internacional de Conmemoración y Homenaje a las Víctimas del Terrorismo",
+      "date_key": "08-21",
+      "month": 8,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/terrorism-victims-day"
+    },
+    {
+      "slug": "religious-based-violence-victims-day",
+      "name": "Día de Conmemoración de las Víctimas de Actos de Violencia basados en la Religión o las Creencias",
+      "date_key": "08-22",
+      "month": 8,
+      "day": 22,
+      "url": "https://www.un.org/es/observances/religious-based-violence-victims-day/"
+    },
+    {
+      "slug": "world-lake-day",
+      "name": "Día Mundial de los Lagos",
+      "date_key": "08-27",
+      "month": 8,
+      "day": 27,
+      "url": "https://www.un.org/es/observances/world-lake-day"
+    },
+    {
+      "slug": "end-nuclear-tests-day",
+      "name": "Día Internacional contra los Ensayos Nucleares",
+      "date_key": "08-29",
+      "month": 8,
+      "day": 29,
+      "url": "https://www.un.org/es/observances/end-nuclear-tests-day"
+    },
+    {
+      "slug": "victims-enforced-disappearance",
+      "name": "Día Internacional de las Víctimas de Desapariciones Forzadas",
+      "date_key": "08-30",
+      "month": 8,
+      "day": 30,
+      "url": "https://www.un.org/es/observances/victims-enforced-disappearance"
+    },
+    {
+      "slug": "african-descent-day",
+      "name": "Día Internacional de los Afrodescendientes",
+      "date_key": "08-31",
+      "month": 8,
+      "day": 31,
+      "url": "https://www.un.org/es/observances/african-descent-day"
+    },
+    {
+      "slug": "charity-day",
+      "name": "Día Internacional de la Beneficencia",
+      "date_key": "09-05",
+      "month": 9,
+      "day": 5,
+      "url": "https://www.un.org/es/observances/charity-day"
+    },
+    {
+      "slug": "indigenous-women-day",
+      "name": "Día Internacional de las Mujeres y las Niñas Indígenas del Mundo",
+      "date_key": "09-05",
+      "month": 9,
+      "day": 5,
+      "url": "https://www.un.org/es/observances/indigenous-women-day"
+    },
+    {
+      "slug": "police-cooperation-day",
+      "name": "Día Internacional de la Cooperación Policial",
+      "date_key": "09-07",
+      "month": 9,
+      "day": 7,
+      "url": "https://www.un.org/es/observances/police-cooperation-day"
+    },
+    {
+      "slug": "clean-air-day",
+      "name": "Día Internacional del Aire Limpio por un Cielo Azul",
+      "date_key": "09-07",
+      "month": 9,
+      "day": 7,
+      "url": "https://www.un.org/es/observances/clean-air-day"
+    },
+    {
+      "slug": "duchenne-awareness-day",
+      "name": "Día Mundial de Concienciación sobre la Distrofia de Duchenne",
+      "date_key": "09-07",
+      "month": 9,
+      "day": 7,
+      "url": "https://www.un.org/es/observances/duchenne-awareness-day"
+    },
+    {
+      "slug": "protect-education-day",
+      "name": "Día Internacional para Proteger la Educación de Ataques",
+      "date_key": "09-09",
+      "month": 9,
+      "day": 9,
+      "url": "https://www.un.org/es/observances/protect-education-day"
+    },
+    {
+      "slug": "south-south-cooperation-day",
+      "name": "Día de las Naciones Unidas para la Cooperación Sur-Sur",
+      "date_key": "09-12",
+      "month": 9,
+      "day": 12,
+      "url": "https://www.un.org/es/observances/south-south-cooperation-day"
+    },
+    {
+      "slug": "democracy-day",
+      "name": "Día Internacional de la Democracia",
+      "date_key": "09-15",
+      "month": 9,
+      "day": 15,
+      "url": "https://www.un.org/es/observances/democracy-day"
+    },
+    {
+      "slug": "science-technology-and-innovation-for-south-day",
+      "name": "Día Internacional de la Ciencia, la Tecnología y la Innovación para el Sur",
+      "date_key": "09-16",
+      "month": 9,
+      "day": 16,
+      "url": "https://www.un.org/es/observances/science-technology-and-innovation-for-south-day"
+    },
+    {
+      "slug": "ozone-day",
+      "name": "Día Internacional de la Preservación de la Capa de Ozono",
+      "date_key": "09-16",
+      "month": 9,
+      "day": 16,
+      "url": "https://www.un.org/es/observances/ozone-day"
+    },
+    {
+      "slug": "interventional-cardiology-day",
+      "name": "Día International de la Cardiología Intervencionista",
+      "date_key": "09-16",
+      "month": 9,
+      "day": 16,
+      "url": "https://www.un.org/es/observances/interventional-cardiology-day"
+    },
+    {
+      "slug": "equal-pay-day",
+      "name": "Día Internacional de la Igualdad Salarial",
+      "date_key": "09-18",
+      "month": 9,
+      "day": 18,
+      "url": "https://www.un.org/es/observances/equal-pay-day"
+    },
+    {
+      "slug": "cleanup-day",
+      "name": "Día Mundial de la Limpieza",
+      "date_key": "09-20",
+      "month": 9,
+      "day": 20,
+      "url": "https://www.un.org/es/observances/cleanup-day"
+    },
+    {
+      "slug": "international-day-peace",
+      "name": "Día Internacional de la Paz",
+      "date_key": "09-21",
+      "month": 9,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/international-day-peace"
+    },
+    {
+      "slug": "sign-languages-day",
+      "name": "Día Internacional de las Lenguas de Señas",
+      "date_key": "09-23",
+      "month": 9,
+      "day": 23,
+      "url": "https://www.un.org/es/observances/sign-languages-day"
+    },
+    {
+      "slug": "nuclear-weapons-elimination-day",
+      "name": "Día Internacional para la Eliminación Total de las Armas Nucleares",
+      "date_key": "09-26",
+      "month": 9,
+      "day": 26,
+      "url": "https://www.un.org/es/observances/nuclear-weapons-elimination-day"
+    },
+    {
+      "slug": "maritime-day",
+      "name": "Día Marítimo Mundial",
+      "date_key": "09-26",
+      "month": 9,
+      "day": 26,
+      "url": "https://www.un.org/es/observances/maritime-day"
+    },
+    {
+      "slug": "information-access-day",
+      "name": "Día Internacional del Derecho de Acceso Universal a la Información",
+      "date_key": "09-28",
+      "month": 9,
+      "day": 28,
+      "url": "https://www.un.org/es/observances/information-access-day"
+    },
+    {
+      "slug": "international-translation-day",
+      "name": "Día Internacional de la Traducción",
+      "date_key": "09-30",
+      "month": 9,
+      "day": 30,
+      "url": "https://www.un.org/es/observances/international-translation-day"
+    },
+    {
+      "slug": "older-persons-day",
+      "name": "Día Internacional de las Personas de Edad",
+      "date_key": "10-01",
+      "month": 10,
+      "day": 1,
+      "url": "https://www.un.org/es/observances/older-persons-day"
+    },
+    {
+      "slug": "non-violence-day",
+      "name": "Día Internacional de la No Violencia",
+      "date_key": "10-02",
+      "month": 10,
+      "day": 2,
+      "url": "https://www.un.org/es/observances/non-violence-day"
+    },
+    {
+      "slug": "world-space-week",
+      "name": "Semana Mundial del Espacio",
+      "date_key": "10-04",
+      "month": 10,
+      "day": 4,
+      "url": "https://www.un.org/es/observances/world-space-week"
+    },
+    {
+      "slug": "habitat-day",
+      "name": "Día Mundial del Hábitat",
+      "date_key": "10-07",
+      "month": 10,
+      "day": 7,
+      "url": "https://www.un.org/es/observances/habitat-day"
+    },
+    {
+      "slug": "girl-child-day",
+      "name": "Día Internacional de la Niña",
+      "date_key": "10-11",
+      "month": 10,
+      "day": 11,
+      "url": "https://www.un.org/es/observances/girl-child-day"
+    },
+    {
+      "slug": "rural-women-day",
+      "name": "Día Internacional de las Mujeres Rurales",
+      "date_key": "10-15",
+      "month": 10,
+      "day": 15,
+      "url": "https://www.un.org/es/observances/rural-women-day"
+    },
+    {
+      "slug": "day-for-eradicating-poverty",
+      "name": "Día Internacional para la Erradicación de la Pobreza",
+      "date_key": "10-17",
+      "month": 10,
+      "day": 17,
+      "url": "https://www.un.org/es/observances/day-for-eradicating-poverty"
+    },
+    {
+      "slug": "statistics-day",
+      "name": "Día Mundial de la Estadística",
+      "date_key": "10-20",
+      "month": 10,
+      "day": 20,
+      "url": "https://www.un.org/es/observances/statistics-day"
+    },
+    {
+      "slug": "snow-leopard-day",
+      "name": "Día Internacional del Leopardo de las Nieves",
+      "date_key": "10-23",
+      "month": 10,
+      "day": 23,
+      "url": "https://www.un.org/es/observances/snow-leopard-day"
+    },
+    {
+      "slug": "development-information-day",
+      "name": "Día Mundial de Información sobre el Desarrollo",
+      "date_key": "10-24",
+      "month": 10,
+      "day": 24,
+      "url": "https://www.un.org/es/observances/development-information-day"
+    },
+    {
+      "slug": "un-day",
+      "name": "Día de las Naciones Unidas",
+      "date_key": "10-24",
+      "month": 10,
+      "day": 24,
+      "url": "https://www.un.org/es/observances/un-day"
+    },
+    {
+      "slug": "media-information-literacy-week",
+      "name": "Semana Mundial de la Alfabetización Mediática e Informacional",
+      "date_key": "10-24",
+      "month": 10,
+      "day": 24,
+      "url": "https://www.un.org/es/observances/media-information-literacy-week"
+    },
+    {
+      "slug": "disarmament-week",
+      "name": "Semana del Desarme",
+      "date_key": "10-24",
+      "month": 10,
+      "day": 24,
+      "url": "https://www.un.org/es/observances/disarmament-week"
+    },
+    {
+      "slug": "care-and-support-day",
+      "name": "Día Internacional de los Cuidados y el Apoyo",
+      "date_key": "10-29",
+      "month": 10,
+      "day": 29,
+      "url": "https://www.un.org/es/observances/care-and-support-day"
+    },
+    {
+      "slug": "cities-day",
+      "name": "Día Mundial de las Ciudades",
+      "date_key": "10-31",
+      "month": 10,
+      "day": 31,
+      "url": "https://www.un.org/es/observances/cities-day"
+    },
+    {
+      "slug": "end-impunity-crimes-against-journalists",
+      "name": "Día Internacional para Poner Fin a la Impunidad de los Crímenes contra Periodistas",
+      "date_key": "11-02",
+      "month": 11,
+      "day": 2,
+      "url": "https://www.un.org/es/observances/end-impunity-crimes-against-journalists"
+    },
+    {
+      "slug": "tsunami-awareness-day",
+      "name": "Día Mundial de Concienciación sobre los Sunamis",
+      "date_key": "11-05",
+      "month": 11,
+      "day": 5,
+      "url": "https://www.un.org/es/observances/tsunami-awareness-day"
+    },
+    {
+      "slug": "environment-in-war-protection-day",
+      "name": "Día Internacional para la Prevención de la Explotación del Medio Ambiente en la Guerra y los Conflictos Armados",
+      "date_key": "11-06",
+      "month": 11,
+      "day": 6,
+      "url": "https://www.un.org/es/observances/environment-in-war-protection-day"
+    },
+    {
+      "slug": "world-science-day",
+      "name": "Día Mundial de la Ciencia para la Paz y el Desarrollo",
+      "date_key": "11-10",
+      "month": 11,
+      "day": 10,
+      "url": "https://www.un.org/es/observances/world-science-day"
+    },
+    {
+      "slug": "diabetes-day",
+      "name": "Día Mundial de la Diabetes",
+      "date_key": "11-14",
+      "month": 11,
+      "day": 14,
+      "url": "https://www.un.org/es/observances/diabetes-day"
+    },
+    {
+      "slug": "road-traffic-victims-day",
+      "name": "Día mundial en recuerdo de las víctimas de los accidentes de tráfico",
+      "date_key": "11-17",
+      "month": 11,
+      "day": 17,
+      "url": "https://www.un.org/es/observances/road-traffic-victims-day"
+    },
+    {
+      "slug": "child-sexual-exploitation-prevention-and-healing-day",
+      "name": "Día Mundial para Prevenir la Explotación, los Abusos y la Violencia Sexuales contra los Niños y Promover la Sanación",
+      "date_key": "11-18",
+      "month": 11,
+      "day": 18,
+      "url": "https://www.un.org/es/observances/child-sexual-exploitation-prevention-and-healing-day"
+    },
+    {
+      "slug": "toilet-day",
+      "name": "Día Mundial del Retrete",
+      "date_key": "11-19",
+      "month": 11,
+      "day": 19,
+      "url": "https://www.un.org/es/observances/toilet-day"
+    },
+    {
+      "slug": "world-childrens-day",
+      "name": "Día Mundial de la Infancia",
+      "date_key": "11-20",
+      "month": 11,
+      "day": 20,
+      "url": "https://www.un.org/es/observances/world-childrens-day"
+    },
+    {
+      "slug": "africa-industrialization-day",
+      "name": "Día de la Industrialización de África",
+      "date_key": "11-20",
+      "month": 11,
+      "day": 20,
+      "url": "https://www.un.org/es/observances/africa-industrialization-day"
+    },
+    {
+      "slug": "world-television-day",
+      "name": "Día Mundial de la Televisión",
+      "date_key": "11-21",
+      "month": 11,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/world-television-day"
+    },
+    {
+      "slug": "conjoined-twins-day",
+      "name": "Día Mundial de los Gemelos Unidos",
+      "date_key": "11-24",
+      "month": 11,
+      "day": 24,
+      "url": "https://www.un.org/es/observances/conjoined-twins-day"
+    },
+    {
+      "slug": "sustainable-transport-day",
+      "name": "Día Mundial del Transporte Sostenible",
+      "date_key": "11-26",
+      "month": 11,
+      "day": 26,
+      "url": "https://www.un.org/es/observances/sustainable-transport-day"
+    },
+    {
+      "slug": "International-day-of-solidarity-with-the-palestinian-people",
+      "name": "Día Internacional de Solidaridad con el Pueblo Palestino",
+      "date_key": "11-29",
+      "month": 11,
+      "day": 29,
+      "url": "https://www.un.org/es/observances/International-day-of-solidarity-with-the-palestinian-people"
+    },
+    {
+      "slug": "chemical-warfare-victims-day",
+      "name": "Día de Conmemoración de todas las víctimas de la guerra química",
+      "date_key": "11-30",
+      "month": 11,
+      "day": 30,
+      "url": "https://www.un.org/es/observances/chemical-warfare-victims-day"
+    },
+    {
+      "slug": "world-aids-day",
+      "name": "Día Mundial del SIDA",
+      "date_key": "12-01",
+      "month": 12,
+      "day": 1,
+      "url": "https://www.un.org/es/observances/world-aids-day"
+    },
+    {
+      "slug": "slavery-abolition-day",
+      "name": "Día Internacional para la Abolición de la Esclavitud",
+      "date_key": "12-02",
+      "month": 12,
+      "day": 2,
+      "url": "https://www.un.org/es/observances/slavery-abolition-day"
+    },
+    {
+      "slug": "day-of-persons-with-disabilities",
+      "name": "Día Internacional de las Personas con Discapacidad",
+      "date_key": "12-03",
+      "month": 12,
+      "day": 3,
+      "url": "https://www.un.org/es/observances/day-of-persons-with-disabilities"
+    },
+    {
+      "slug": "day-against-unilateral-coercive-measures",
+      "name": "Día Internacional contra las Medidas Coercitivas Unilaterales",
+      "date_key": "12-04",
+      "month": 12,
+      "day": 4,
+      "url": "https://www.un.org/es/observances/day-against-unilateral-coercive-measures"
+    },
+    {
+      "slug": "international-day-of-banks",
+      "name": "Día Internacional de los Bancos",
+      "date_key": "12-04",
+      "month": 12,
+      "day": 4,
+      "url": "https://www.un.org/es/observances/international-day-of-banks"
+    },
+    {
+      "slug": "volunteer-day",
+      "name": "Día Internacional de los Voluntarios",
+      "date_key": "12-05",
+      "month": 12,
+      "day": 5,
+      "url": "https://www.un.org/es/observances/volunteer-day"
+    },
+    {
+      "slug": "world-soil-day",
+      "name": "Día Mundial del Suelo",
+      "date_key": "12-05",
+      "month": 12,
+      "day": 5,
+      "url": "https://www.un.org/es/observances/world-soil-day"
+    },
+    {
+      "slug": "civil-aviation-day",
+      "name": "Día de la Aviación Civil Internacional",
+      "date_key": "12-07",
+      "month": 12,
+      "day": 7,
+      "url": "https://www.un.org/es/observances/civil-aviation-day"
+    },
+    {
+      "slug": "anti-corruption-day",
+      "name": "Día Internacional contra la Corrupción",
+      "date_key": "12-09",
+      "month": 12,
+      "day": 9,
+      "url": "https://www.un.org/es/observances/anti-corruption-day"
+    },
+    {
+      "slug": "genocide-prevention-day",
+      "name": "Día Internacional para la Conmemoración y Dignificación de las Víctimas del Crimen de Genocidio y para la Prevención de ese Crimen",
+      "date_key": "12-09",
+      "month": 12,
+      "day": 9,
+      "url": "https://www.un.org/es/observances/genocide-prevention-day"
+    },
+    {
+      "slug": "human-rights-day",
+      "name": "Día de los Derechos Humanos",
+      "date_key": "12-10",
+      "month": 12,
+      "day": 10,
+      "url": "https://www.un.org/es/observances/human-rights-day"
+    },
+    {
+      "slug": "universal-health-coverage-day",
+      "name": "Día Internacional de la Cobertura Sanitaria Universal",
+      "date_key": "12-12",
+      "month": 12,
+      "day": 12,
+      "url": "https://www.un.org/es/observances/universal-health-coverage-day"
+    },
+    {
+      "slug": "neutrality-day",
+      "name": "Día Internacional de la Neutralidad",
+      "date_key": "12-12",
+      "month": 12,
+      "day": 12,
+      "url": "https://www.un.org/es/observances/neutrality-day"
+    },
+    {
+      "slug": "anti-colonialism-day",
+      "name": "Día Internacional contra el Colonialismo en Todas sus Formas y Manifestaciones",
+      "date_key": "12-14",
+      "month": 12,
+      "day": 14,
+      "url": "https://www.un.org/es/observances/anti-colonialism-day"
+    },
+    {
+      "slug": "migrants-day",
+      "name": "Día Internacional del Migrante",
+      "date_key": "12-18",
+      "month": 12,
+      "day": 18,
+      "url": "https://www.un.org/es/observances/migrants-day"
+    },
+    {
+      "slug": "human-solidarity-day",
+      "name": "Día Internacional de la Solidaridad Humana",
+      "date_key": "12-20",
+      "month": 12,
+      "day": 20,
+      "url": "https://www.un.org/es/observances/human-solidarity-day"
+    },
+    {
+      "slug": "world-meditation-day",
+      "name": "Día Mundial de la Meditación",
+      "date_key": "12-21",
+      "month": 12,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/world-meditation-day"
+    },
+    {
+      "slug": "world-basketball-day",
+      "name": "Día Mundial del Baloncesto",
+      "date_key": "12-21",
+      "month": 12,
+      "day": 21,
+      "url": "https://www.un.org/es/observances/world-basketball-day"
+    },
+    {
+      "slug": "epidemic-preparedness-day",
+      "name": "Día Internacional de la Preparación ante las Epidemias",
+      "date_key": "12-27",
+      "month": 12,
+      "day": 27,
+      "url": "https://www.un.org/es/observances/epidemic-preparedness-day"
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "todayapp",
-    "slug": "todayapp",
+    "name": "Hoy Es",
+    "slug": "hoy-es",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "todayapp",
+    "scheme": "hoyes",
     "userInterfaceStyle": "automatic",
     "ios": {
       "icon": "./assets/expo.icon"

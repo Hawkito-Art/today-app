@@ -1,98 +1,105 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { Stack } from 'expo-router';
+import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
+import { API_BASE_URL } from '@/api/client';
+import { DayCard } from '@/components/day-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { MaxContentWidth, Spacing } from '@/constants/theme';
+import { useDaysByDate } from '@/hooks/use-api';
+import { useTheme } from '@/hooks/use-theme';
+import { calendarDate, longDate, sentenceFor } from '@/lib/dates';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function TodayScreen() {
+  const theme = useTheme();
+  const today = calendarDate();
+  const { data, error, loading, refresh } = useDaysByDate(today.month, today.day);
+
+  const days = data?.items ?? [];
+  const headline = loading && days.length === 0 ? 'Buscando qué se celebra hoy…' : sentenceFor(days.map((day) => day.name));
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <ThemedView style={styles.screen}>
+      <Stack.Screen options={{ title: 'Hoy' }} />
+      <SafeAreaView style={styles.safeArea} edges={['bottom', 'left', 'right']}>
+        <FlatList
+          data={days}
+          keyExtractor={(day) => String(day.id)}
+          contentContainerStyle={styles.content}
+          refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={theme.text} />}
+          ListHeaderComponent={
+            <View style={styles.header}>
+              <ThemedText type="small" themeColor="textSecondary">
+                {longDate().toUpperCase()}
+              </ThemedText>
+              <ThemedText style={styles.headline}>{headline}</ThemedText>
+            </View>
+          }
+          ListEmptyComponent={
+            loading ? undefined : (
+              <View style={[styles.empty, { borderColor: theme.backgroundSelected }]}>
+                <ThemedText type="subtitle" style={styles.emptyTitle}>
+                  Sin efemérides cargadas
+                </ThemedText>
+                <ThemedText type="small" themeColor="textSecondary">
+                  {error
+                    ? `${error}\n\nAPI: ${API_BASE_URL}`
+                    : 'Todavía no hay días internacionales para esta fecha en la base de datos.'}
+                </ThemedText>
+              </View>
+            )
+          }
+          ItemSeparatorComponent={() => <View style={{ height: Spacing.three }} />}
+          renderItem={({ item }) => <DayCard day={item} />}
+        />
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
+        {error && days.length > 0 ? (
+          <View style={styles.footer}>
+            <ThemedText type="small" themeColor="textSecondary">
+              {error} · API: {API_BASE_URL}
+            </ThemedText>
+          </View>
+        ) : null}
       </SafeAreaView>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
   },
   safeArea: {
+    alignSelf: 'center',
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
+    width: '100%',
     maxWidth: MaxContentWidth,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
+  content: {
+    padding: Spacing.four,
+    paddingBottom: Spacing.six,
+  },
+  header: {
+    gap: Spacing.two,
+    marginBottom: Spacing.four,
+  },
+  headline: {
+    fontSize: 28,
+    fontWeight: '700',
+    lineHeight: 34,
+  },
+  empty: {
+    borderRadius: 16,
+    borderWidth: 1,
+    gap: Spacing.two,
+    padding: Spacing.four,
+  },
+  emptyTitle: {
+    fontSize: 20,
+  },
+  footer: {
     paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+    paddingVertical: Spacing.two,
   },
 });

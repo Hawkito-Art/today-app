@@ -19,7 +19,7 @@ Branch: `master` · Estrategia de entrega: `ask-on-risk` (sin push ni PR) · Run
 | ID | Entrega | Specs | Ruta | Estado | Evidencia |
 | --- | --- | --- | --- | --- | --- |
 | T1 | Backend base + SQLite + ingest ONU oficial | S3, S5 | inline | hecho | commit `cf6ede0` · 179 registros · endpoints verificados con `curl` |
-| T2 | Ingest de días no oficiales + contenido (por qué / curiosidades) | S4, S5 | inline | pendiente | — |
+| T2 | Ingest de días no oficiales + contenido (por qué / curiosidades) | S4, S5 | inline | en curso | código listo y validado; datos 10/1039 fichas (crawl diferido por red) |
 | T3 | App Expo: pantalla Hoy + detalle con caché | S2, S7 | inline | pendiente | — |
 | T4 | Calendario/explorar por mes + buscador | S7 | inline | pendiente | — |
 | T5 | Favoritos + compartir | S7 | inline | pendiente | — |
@@ -34,3 +34,5 @@ Branch: `master` · Estrategia de entrega: `ask-on-risk` (sin push ni PR) · Run
 - **L4** (2026-12-07) Método: "preguntame para ir haciendolo paso a paso por partes para tener un mayor control".
 - **L5** (2026-12-07) Evidencia técnica: entorno sin Flutter/Java/Android SDK/Docker; `pip` ausente → `venv` + `ensurepip`. La lista ONU en español requiere User-Agent de navegador. Parser validado con un segundo parser independiente: **179 días únicos**, sin duplicados ni basura de navegación.
 - **L6** (2026-12-07) T1 cerrada. `GET /api/health` → 179 días; `/api/days/by-date/12/7` → "Día de la Aviación Civil Internacional"; `/api/days?month=6` → 29; `/api/days/search?q=trabajo` → 2; `/api/days/1` → 200; `/api/days/9999` → 404.
+
+- **L7** (2026-12-07) T2 código completo: parser de `/ficha/{slug}` validado contra HTML real (nombre, proclama, año, etiquetas, `why`, curiosidades). Sitio: `diainternacionalde.com`, robots.txt sin restricciones. **1039 fichas distintas**; los días con solo `/dias-raros/` no tienen ficha. Crawl hecho **reanudable**: progreso incremental en `data/mundial_days.jsonl`, `--resume`, `--consolidate-only`, calendarios cacheados. La red del usuario es el cuello de botella (~20 KB/s, 6-10 s por página): secuencial = ~3 h, con `--concurrency 2` = ~1 h. Crawl completo **diferido por el usuario**; quedan 1029 fichas.

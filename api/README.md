@@ -25,6 +25,21 @@ python3 -m venv .venv
 The scraped snapshot is committed as `data/un_official_days.json`, so the database can be
 rebuilt without network access.
 
+## Ingest the Spanish world-days catalog
+
+`diainternacionalde.com` supplies the broader, non-official catalog together with the
+explanatory content (`why`, `curiosities`, `proclaimed_by`, `since`, `tags`).
+
+```bash
+./.venv/bin/python -m scripts.ingest_mundial --limit 5   # smoke test, does not overwrite the JSON
+./.venv/bin/python -m scripts.ingest_mundial             # full crawl (~1000 fichas, ~15 min)
+./.venv/bin/python -m scripts.ingest_mundial --offline    # rebuild the DB from data/mundial_days.json
+```
+
+The crawler is sequential with a 0.5–1 s delay between requests and retries transient
+failures. It reads the monthly calendars for the dates and fetches each distinct
+`/ficha/<slug>` page exactly once. `robots.txt` does not restrict these paths.
+
 ## Run
 
 ```bash

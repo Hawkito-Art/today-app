@@ -13,3 +13,14 @@ api/data/*.db-journal
 # OS
 .DS_Store
 install.log
+
+# Ingest logs
+api/*.log
+api/crawl.log
+
+# Tool logs
+mobile/*.log
+
+# Resumable ingest state
+api/data/*.jsonl
+api/data/cache/

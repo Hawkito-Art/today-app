@@ -42,6 +42,9 @@ class Day(Base):
     summary: Mapped[str | None] = mapped_column(Text, nullable=True)
     why: Mapped[str | None] = mapped_column(Text, nullable=True)
     curiosities: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
+    proclaimed_by: Mapped[str | None] = mapped_column(String(160), nullable=True)
+    since: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    tags: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
 
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_utcnow)
     updated_at: Mapped[datetime] = mapped_column(

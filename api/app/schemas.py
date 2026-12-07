@@ -27,6 +27,9 @@ class DayDetail(DaySummary):
     slug: str
     why: str | None = None
     curiosities: list[str] | None = None
+    proclaimed_by: str | None = None
+    since: int | None = None
+    tags: list[str] | None = None
 
 
 class DayList(BaseModel):

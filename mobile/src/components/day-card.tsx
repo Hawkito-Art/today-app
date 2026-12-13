@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { DaySummary } from '@/api/types';
+import { OfficialBadge } from '@/components/official-badge';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
@@ -23,13 +24,7 @@ export function DayCard({ day }: { day: DaySummary }) {
         },
       ]}>
       <View style={styles.header}>
-        {day.official ? (
-          <View style={styles.badge}>
-            <ThemedText type="small" style={styles.badgeText}>
-              ONU
-            </ThemedText>
-          </View>
-        ) : null}
+        {day.official ? <OfficialBadge /> : null}
         <ThemedText type="small" themeColor="textSecondary">
           {day.day} de {monthName(day.month)}
         </ThemedText>
@@ -61,18 +56,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     gap: Spacing.two,
-  },
-  badge: {
-    backgroundColor: '#1B5E20',
-    borderRadius: 6,
-    paddingHorizontal: Spacing.two,
-    paddingVertical: Spacing.half,
-  },
-  badgeText: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 0.6,
   },
   name: {
     fontSize: 20,

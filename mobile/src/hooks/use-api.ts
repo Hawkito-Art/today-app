@@ -79,3 +79,23 @@ export function useDaysByMonth(month: number) {
 export function useDay(id: number) {
   return useAsync<DayDetail>(`day:${id}`, () => api.day(id));
 }
+
+/**
+ * Debounced search. Keeps the previous results on screen while the next query
+ * resolves, so the list does not flash empty on every keystroke.
+ */
+export function useSearchDays(query: string) {
+  const [debounced, setDebounced] = useState(query.trim());
+
+  useEffect(() => {
+    const timer = setTimeout(() => setDebounced(query.trim()), 300);
+    return () => clearTimeout(timer);
+  }, [query]);
+
+  const active = debounced.length >= 2;
+  const result = useAsync<DayList>(active ? `search:${debounced.toLowerCase()}` : 'search:idle', () =>
+    active ? api.search(debounced) : Promise.resolve({ count: 0, items: [] })
+  );
+
+  return { ...result, active, query: debounced };
+}

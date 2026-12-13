@@ -3,6 +3,7 @@ import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, View } f
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { DayDetail } from '@/api/types';
+import { OfficialBadge } from '@/components/official-badge';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
@@ -46,13 +47,7 @@ function DayContent({ day }: { day: DayDetail }) {
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <View style={styles.badges}>
-        {day.official ? (
-          <View style={styles.officialBadge}>
-            <ThemedText type="small" style={styles.officialBadgeText}>
-              DÍA OFICIAL ONU
-            </ThemedText>
-          </View>
-        ) : null}
+        {day.official ? <OfficialBadge label="DÍA OFICIAL ONU" /> : null}
         <ThemedText type="small" themeColor="textSecondary">
           {day.day} de {monthName(day.month)}
         </ThemedText>
@@ -154,18 +149,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     gap: Spacing.two,
-  },
-  officialBadge: {
-    backgroundColor: '#1B5E20',
-    borderRadius: 6,
-    paddingHorizontal: Spacing.two,
-    paddingVertical: Spacing.half,
-  },
-  officialBadgeText: {
-    color: '#FFFFFF',
-    fontSize: 11,
-    fontWeight: '700',
-    letterSpacing: 0.6,
   },
   title: {
     fontSize: 30,

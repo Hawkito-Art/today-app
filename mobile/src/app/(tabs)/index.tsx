@@ -1,4 +1,3 @@
-import { Stack } from 'expo-router';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -21,7 +20,6 @@ export default function TodayScreen() {
 
   return (
     <ThemedView style={styles.screen}>
-      <Stack.Screen options={{ title: 'Hoy' }} />
       <SafeAreaView style={styles.safeArea} edges={['bottom', 'left', 'right']}>
         <FlatList
           data={days}

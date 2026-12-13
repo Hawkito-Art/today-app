@@ -10,7 +10,7 @@ export default function RootLayout() {
     <ThemeProvider value={isDark ? DarkTheme : DefaultTheme}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
       <Stack>
-        <Stack.Screen name="index" options={{ title: 'Hoy' }} />
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="day/[id]" options={{ title: 'Detalle' }} />
       </Stack>
     </ThemeProvider>

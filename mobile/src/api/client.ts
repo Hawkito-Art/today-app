@@ -1,5 +1,8 @@
 import Constants from 'expo-constants';
 
+import { withFallback } from '@/lib/resilient';
+import { readCached, writeCached } from './cache';
+import { markOffline, markOnline } from './offline';
 import type { DateNames, DayDetail, DayList } from './types';
 
 const DEFAULT_PORT = 8000;
@@ -35,7 +38,7 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string): Promise<T> {
+async function fetchJson<T>(path: string): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
@@ -61,6 +64,29 @@ async function request<T>(path: string): Promise<T> {
   } finally {
     clearTimeout(timer);
   }
+}
+
+/**
+ * Network first, cached copy when the network fails. The UI learns about the
+ * degraded mode through `useOffline`, so it can say where the data came from.
+ */
+async function request<T>(path: string): Promise<T> {
+  const result = await withFallback<T>(
+    () => fetchJson<T>(path),
+    async () => {
+      const entry = await readCached<T>(path);
+      return entry ? entry.value : null;
+    }
+  );
+
+  if (result.cached) {
+    markOffline();
+  } else {
+    markOnline();
+    void writeCached(path, result.value);
+  }
+
+  return result.value;
 }
 
 export const api = {

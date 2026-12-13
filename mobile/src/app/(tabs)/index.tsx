@@ -3,6 +3,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { API_BASE_URL } from '@/api/client';
 import { DayCard } from '@/components/day-card';
+import { OfflineBanner } from '@/components/offline-banner';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { MaxContentWidth, Spacing } from '@/constants/theme';
@@ -28,6 +29,7 @@ export default function TodayScreen() {
           refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={theme.text} />}
           ListHeaderComponent={
             <View style={styles.header}>
+              <OfflineBanner />
               <ThemedText type="small" themeColor="textSecondary">
                 {longDate().toUpperCase()}
               </ThemedText>

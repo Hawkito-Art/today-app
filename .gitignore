@@ -24,3 +24,6 @@ mobile/*.log
 # Resumable ingest state
 api/data/*.jsonl
 api/data/cache/
+
+# Skill registry cache
+.atl/

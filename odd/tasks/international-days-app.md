@@ -24,7 +24,9 @@ Branch: `master` · Estrategia de entrega: `ask-on-risk` (sin push ni PR) · Run
 | T4 | Calendario/explorar por mes + buscador | S7 | inline | hecho | commits `7826ae6`, `67f3173` · `tsc` limpio · bundle 1467 módulos · grilla verificada en Node |
 | T5 | Favoritos + compartir | S7 | inline | hecho | commit `2fb603f` · `tsc` limpio · bundle 1479 módulos · 17 checks de lógica en Node |
 | T6 | Notificación diaria configurable + ajustes | S6 | inline | hecho | commit `81a5e58` · `tsc` limpio · bundle 1546 módulos · 20 checks en Node + simulación end-to-end contra la API |
-| T7 | Offline, pulido y documentación | S1 | inline | pendiente | — |
+| T7 | Offline, pulido y documentación | S1 | inline | hecho | commit `291f7bf` · `tsc` limpio · bundle 1550 módulos · 6 checks de `withFallback` en Node · README reescrito |
+| T8 | Fechas por regla ("segundo domingo de…") | S4 | inline | pendiente | depende del crawl completo: parsear la regla en el ingest y resolverla por año |
+| T9 | Development build y distribución | S2 | delegado | bloqueado | no hay Java/Android SDK en esta máquina; requiere EAS Build o toolchain local |
 
 ## Log
 
@@ -60,3 +62,13 @@ Branch: `master` · Estrategia de entrega: `ask-on-risk` (sin push ni PR) · Run
 - **L18** (2026-12-13) Verificación de T6. La lógica vive en `reminders.ts` **sin imports** (ni Expo ni storage) y se ejecutó en Node: **20 checks**, incluidos el cruce de año (`28-dic + 10 días` genera `01-01/2027` con `fireAt` en 2027), el 29 de febrero real de 2028, el descarte de la hora ya pasada hoy, y el saneamiento de settings (`hour: 99.5` → 9, `minute: -5` → 0). Un test mío falló primero por expectativa equivocada, no por el código: yo esperaba 3 avisos donde correspondían 2 porque el de hoy a las 09:00 ya había pasado. Simulación end-to-end con la API real: **11 avisos** sobre 30 días, todos futuros, ordenados y sin duplicados, cruzando a 2027.
 
 - **L19** (2026-12-13) **Corrección**: había afirmado que sin handler la notificación no se muestra en foreground. La documentación de `expo-notifications` dice lo contrario — por defecto **sí** se muestra; el handler sirve para personalizar. Igual se fija explícito (`shouldShowBanner/List: true`, `shouldPlaySound: true`) para no depender del default de cada plataforma y porque un recordatorio mudo a las 9 de la mañana se pierde. Nota: en Expo Go la notificación aparece con la identidad de Expo Go, no de la app; eso se resuelve con un development build en T7.
+
+- **L20** (2026-12-13) T7 partida en tres, porque "offline, pulido y documentación" mezclaba cosas de distinto riesgo. Se hizo **offline**: cada GET exitoso se guarda y, si la red falla, se sirve la copia con un aviso visible ("Sin conexión · mostrando lo último que se guardó"). La política vive en `lib/resilient.ts` **sin imports** (red primero, copia guardada si falla, y si no hay nada guardado se relanza el error original) y se ejecutó en Node: **6 checks**, incluido que un valor vacío guardado cuenta como dato y que el error original se preserva. Los paths se codifican como clave de storage porque traen `?` y `&`; la caché tiene tope de 200 entradas y poda las más viejas. Verificado: bundle 1550 módulos.
+
+- **L21** (2026-12-13) **Dos límites que no son código pendiente:**
+
+  1. **El development build no se puede hacer en esta máquina.** `which java javac adb` no devuelve nada y `ANDROID_HOME` no está definido. Un dev build necesita Android SDK + Java, o EAS Build en la nube con cuenta de Expo. Mientras tanto, en Expo Go la notificación aparece con la identidad de Expo Go y no de la app. Esto es una decisión de distribución, no un bug.
+
+  2. **Las fechas por regla (T8) conviene hacerlas después del crawl completo**, no antes. Hoy solo 2 de las 13 fichas capturadas son por regla; construir la migración de modelo de datos para 2 registros y volver a pasarla sobre 1039 es trabajo duplicado. El diseño ya está pensado: el ingest parsea la frase ("el segundo domingo de diciembre…") y guarda `rule_nth`/`rule_weekday`/`rule_month`; `/by-date` y `/names` reciben el año y resuelven la regla, de modo que un día por regla aparezca en la fecha correcta y **no** en la fecha fija de 2026 que tiene guardada.
+
+- **L22** (2026-12-13) README raíz reescrito con el estado real (antes decía "en curso/pendiente" en las siete filas): arranque en dos terminales, por qué `uvicorn` va en `0.0.0.0`, tabla de endpoints, los flags reales de los dos ingest (verificados con `--help`), cómo está armada la app, las decisiones no obvias (dedupe de fuentes, búsqueda sin acentos, por qué el recordatorio no usa trigger diario, offline) y una tabla de límites con la cobertura 13/1039 y el horizonte de 30 días.

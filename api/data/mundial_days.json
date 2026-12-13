@@ -1,8 +1,8 @@
 {
   "source": "diainternacionalde",
   "official": false,
-  "fetched_at": "2026-12-07T19:43:31+00:00",
-  "count": 11,
+  "fetched_at": "2026-12-13T16:02:35+00:00",
+  "count": 13,
   "days": [
     {
       "slug": "dia-internacional-hijo",
@@ -223,6 +223,42 @@
       "month": 12,
       "day": 7,
       "url": "https://www.diainternacionalde.com/ficha/dia-internacional-aviacion-civil"
+    },
+    {
+      "slug": "dia-internacional-radio-television-favor-infancia",
+      "name": "Día Internacional de la Radio y la Televisión a favor de la Infancia",
+      "summary": "El segundo domingo de diciembre se celebra el Día Internacional de la Radio y la Televisión a favor de la Infancia 2026, una fecha que invita a los más pequeños a ser los protagonistas de los medios de comunicación.",
+      "why": "El segundo domingo de diciembre se celebra el Día Internacional de la Radio y la Televisión a favor de la Infancia . Por esta razón muchas emisoras de radio y televisión se llenan de niños, ya que ellos serán los protagonistas y encargados de dar toda la información en la programación del día. Esta celebración es una iniciativa de Unicef , para que los medios de comunicación del mundo hablen en favor de la infancia y los provea de contenidos creativos, interesantes y educativos que les sirvan para su desarrollo como individuos. También resulta ser una excelente oportunidad para conocer las ideas y opiniones de los más pequeños. Como dato curioso, en el año 2010 se celebró la festividad en marzo, pero esto se debió a que justamente el 7 de marzo de ese año, se cumplían 20 años de la Convención sobre los Derechos del Niño y Unicef quiso celebrarlo dándole el protagonismo que los niños merecen.",
+      "curiosities": null,
+      "proclaimed_by": "UNICEF",
+      "since": 1992,
+      "tags": [
+        "Infancia",
+        "Niños"
+      ],
+      "date_key": "12-13",
+      "month": 12,
+      "day": 13,
+      "url": "https://www.diainternacionalde.com/ficha/dia-internacional-radio-television-favor-infancia"
+    },
+    {
+      "slug": "dia-internacional-canto-coral",
+      "name": "Día Internacional del Canto Coral",
+      "summary": "El segundo domingo de diciembre se celebra el Día Internacional del Canto Coral, para homenajear a los grupos corales en todo el mundo, transmitiendo a través de la música diversos valores humanos.",
+      "why": "Cada segundo domingo de diciembre se celebra el Día Internacional del Canto Coral , una efeméride dedicada a homenajear a aquellas personas y grupos que se dedican al arte del canto coral. Con la celebración de este día internacional se pretende visibilizar la importancia de la música coral como un elemento conectivo entre los pueblos, transmitiendo valores de paz, solidaridad, unión y comprensión. Asimismo, reúne a todas las corales, cantantes, músicos, compositores y directores, invitándolos a elevar y compartir esta práctica en todo el mundo.",
+      "curiosities": null,
+      "proclaimed_by": "Federación Internacional del Canto Coral (FIMC)",
+      "since": 1990,
+      "tags": [
+        "Artes",
+        "Música",
+        "Paz",
+        "Solidaridad"
+      ],
+      "date_key": "12-13",
+      "month": 12,
+      "day": 13,
+      "url": "https://www.diainternacionalde.com/ficha/dia-internacional-canto-coral"
     }
   ]
 }

@@ -38,6 +38,21 @@ app.add_middleware(
 app.include_router(days.router, prefix="/api")
 
 
+@app.get("/", include_in_schema=False)
+def index() -> dict[str, str]:
+    """Landing page so a browser hit does not look like a failure.
+
+    Opening the bare host in a browser is the first thing anyone does to check
+    whether the service is up; answering 404 there reads as "it is broken".
+    """
+    return {
+        "service": "Today App API",
+        "status": "ok",
+        "health": "/api/health",
+        "documentation": "/docs",
+    }
+
+
 @app.get("/api/health", response_model=HealthStatus, tags=["meta"])
 def health() -> HealthStatus:
     """Report service and database status."""

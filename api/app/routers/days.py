@@ -7,7 +7,7 @@ import unicodedata
 from typing import Annotated, Iterable
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
-from sqlalchemy import or_, select
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import get_session
@@ -33,15 +33,19 @@ _FILLER_WORDS = {
 }
 
 
+def normalize_text(value: str) -> str:
+    """Fold case and accents so "aviacion" matches "Aviación"."""
+    decomposed = unicodedata.normalize("NFKD", value)
+    return decomposed.encode("ascii", "ignore").decode("ascii").lower()
+
+
 def name_key(name: str) -> str:
     """Normalise a day name so the same observance from two sources collapses.
 
     ``Día de la Aviación Civil Internacional`` and ``Día Internacional de la
     Aviación Civil`` both become ``aviacion civil``.
     """
-    decomposed = unicodedata.normalize("NFKD", name)
-    ascii_only = decomposed.encode("ascii", "ignore").decode("ascii").lower()
-    words = [word for word in re.findall(r"[a-z0-9]+", ascii_only) if word not in _FILLER_WORDS]
+    words = [word for word in re.findall(r"[a-z0-9]+", normalize_text(name)) if word not in _FILLER_WORDS]
     return " ".join(words)
 
 
@@ -121,13 +125,33 @@ def search_days(
     q: Annotated[str, Query(min_length=2, max_length=80)],
     limit: Annotated[int, Query(ge=1, le=100)] = 30,
 ) -> DayList:
-    """Case-insensitive name search."""
-    pattern = f"%{q.strip()}%"
-    statement = select(Day).where(
-        or_(Day.name.ilike(pattern), Day.why.ilike(pattern), Day.summary.ilike(pattern))
+    """Accent- and case-insensitive search over name, explanation and summary.
+
+    SQLite's ``LIKE`` compares accents literally, so ``aviacion`` would miss
+    ``Aviación``. The catalogue holds a few thousand rows at most, so folding
+    both sides in Python is cheaper than maintaining a duplicated search column
+    that ingest would also have to keep in sync.
+    """
+    needle = normalize_text(q.strip())
+    rows = session.scalars(select(Day)).all()
+
+    matches = [
+        row
+        for row in rows
+        if needle in normalize_text(f"{row.name} {row.why or ''} {row.summary or ''}")
+    ]
+
+    items = deduplicate(matches)
+    # Name hits first: searching "coral" should not bury the day whose name says it.
+    items.sort(
+        key=lambda item: (
+            0 if needle in normalize_text(item.name) else 1,
+            item.month,
+            item.day,
+            item.name,
+        )
     )
-    rows = session.scalars(_ordered(statement)).all()
-    items = deduplicate(rows)[:limit]
+    items = items[:limit]
     return DayList(count=len(items), items=items)
 
 

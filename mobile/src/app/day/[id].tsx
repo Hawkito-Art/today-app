@@ -3,6 +3,7 @@ import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, View } f
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { DayDetail } from '@/api/types';
+import { FavoriteButton } from '@/components/favorite-button';
 import { OfficialBadge } from '@/components/official-badge';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -10,6 +11,7 @@ import { MaxContentWidth, Spacing } from '@/constants/theme';
 import { useDay } from '@/hooks/use-api';
 import { useTheme } from '@/hooks/use-theme';
 import { monthName } from '@/lib/dates';
+import { shareDay } from '@/lib/share';
 
 export default function DayDetailScreen() {
   const theme = useTheme();
@@ -19,7 +21,12 @@ export default function DayDetailScreen() {
 
   return (
     <ThemedView style={styles.screen}>
-      <Stack.Screen options={{ title: day?.name ?? 'Detalle' }} />
+      <Stack.Screen
+        options={{
+          title: day?.name ?? 'Detalle',
+          headerRight: day ? () => <FavoriteButton day={day} /> : undefined,
+        }}
+      />
       <SafeAreaView style={styles.safeArea} edges={['bottom', 'left', 'right']}>
         {loading && !day ? (
           <View style={styles.centered}>
@@ -100,17 +107,29 @@ function DayContent({ day }: { day: DayDetail }) {
         </Section>
       ) : null}
 
-      {day.url ? (
+      <View style={styles.actions}>
         <Pressable
-          accessibilityRole="link"
-          onPress={() => Linking.openURL(day.url as string)}
+          accessibilityRole="button"
+          onPress={() => void shareDay(day)}
           style={({ pressed }) => [
-            styles.sourceButton,
+            styles.actionButton,
             { backgroundColor: pressed ? theme.backgroundSelected : theme.backgroundElement },
           ]}>
-          <ThemedText type="smallBold">Ver la fuente original</ThemedText>
+          <ThemedText type="smallBold">Compartir</ThemedText>
         </Pressable>
-      ) : null}
+
+        {day.url ? (
+          <Pressable
+            accessibilityRole="link"
+            onPress={() => Linking.openURL(day.url as string)}
+            style={({ pressed }) => [
+              styles.actionButton,
+              { backgroundColor: pressed ? theme.backgroundSelected : theme.backgroundElement },
+            ]}>
+            <ThemedText type="smallBold">Ver la fuente original</ThemedText>
+          </Pressable>
+        ) : null}
+      </View>
     </ScrollView>
   );
 }
@@ -187,7 +206,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.three,
     paddingVertical: Spacing.one,
   },
-  sourceButton: {
+  actions: {
+    gap: Spacing.two,
+  },
+  actionButton: {
     alignItems: 'center',
     borderRadius: 12,
     padding: Spacing.three,

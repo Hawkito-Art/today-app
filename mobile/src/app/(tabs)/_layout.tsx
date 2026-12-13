@@ -22,6 +22,13 @@ export default function TabsLayout() {
           tabBarIcon: () => <TabIcon glyph="🔍" />,
         }}
       />
+      <Tabs.Screen
+        name="favorites"
+        options={{
+          title: 'Favoritos',
+          tabBarIcon: () => <TabIcon glyph="♥" />,
+        }}
+      />
     </Tabs>
   );
 }

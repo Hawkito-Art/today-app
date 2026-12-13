@@ -6,9 +6,10 @@ import { OfficialBadge } from '@/components/official-badge';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { monthName } from '@/lib/dates';
 
 /** Compact entry used by the month browser and the search results. */
-export function DayRow({ day }: { day: DaySummary }) {
+export function DayRow({ day, showDate = false }: { day: DaySummary; showDate?: boolean }) {
   const theme = useTheme();
 
   return (
@@ -24,6 +25,11 @@ export function DayRow({ day }: { day: DaySummary }) {
         },
       ]}>
       <View style={styles.body}>
+        {showDate ? (
+          <ThemedText type="small" themeColor="textSecondary">
+            {day.day} de {monthName(day.month)}
+          </ThemedText>
+        ) : null}
         <View style={styles.titleRow}>
           {day.official ? <OfficialBadge /> : null}
           <ThemedText style={styles.name}>{day.name}</ThemedText>

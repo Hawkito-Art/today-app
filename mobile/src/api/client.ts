@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 
-import type { DayDetail, DayList } from './types';
+import type { DateNames, DayDetail, DayList } from './types';
 
 const DEFAULT_PORT = 8000;
 const TIMEOUT_MS = 10_000;
@@ -70,4 +70,11 @@ export const api = {
   search: (query: string) =>
     request<DayList>(`/api/days/search?q=${encodeURIComponent(query)}`),
   day: (id: number) => request<DayDetail>(`/api/days/${id}`),
+  /** Names per date, for planning a notification horizon in one request. */
+  namesByDates: async (dateKeys: string[]) => {
+    const data = await request<DateNames>(
+      `/api/days/names?dates=${encodeURIComponent(dateKeys.join(','))}`
+    );
+    return data.items;
+  },
 };

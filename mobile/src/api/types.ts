@@ -25,3 +25,8 @@ export type DayList = {
   count: number;
   items: DaySummary[];
 };
+
+export type DateNames = {
+  count: number;
+  items: Record<string, string[]>;
+};

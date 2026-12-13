@@ -12,13 +12,15 @@ from sqlalchemy.orm import Session
 
 from app.db import get_session
 from app.models import Day
-from app.schemas import DayDetail, DayList, DaySummary
+from app.schemas import DateNames, DayDetail, DayList, DaySummary
 
 router = APIRouter(prefix="/days", tags=["days"])
 
 SessionDep = Annotated[Session, Depends(get_session)]
 
 # Words that carry no identity of their own: every second entry starts with "Día".
+_DATE_KEY = re.compile(r"\d{2}-\d{2}")
+
 _FILLER_WORDS = {
     "dia",
     "de",
@@ -153,6 +155,30 @@ def search_days(
     )
     items = items[:limit]
     return DayList(count=len(items), items=items)
+
+
+@router.get("/names", response_model=DateNames)
+def names_by_date(
+    session: SessionDep,
+    dates: Annotated[str, Query(min_length=5, max_length=500)],
+) -> DateNames:
+    """Names for a specific list of dates, so a client can plan a notification horizon.
+
+    Deliberately takes explicit dates instead of a window: the client owns the
+    calendar maths (it has to build real fire times anyway), so server and client
+    cannot drift around DST or a year rollover.
+    """
+    keys = [key.strip() for key in dates.split(",") if _DATE_KEY.fullmatch(key.strip())][:60]
+    if not keys:
+        return DateNames(count=0, items={})
+
+    rows = session.scalars(select(Day).where(Day.date_key.in_(keys))).all()
+
+    grouped: dict[str, list[str]] = {}
+    for item in deduplicate(rows):
+        grouped.setdefault(item.date_key, []).append(item.name)
+
+    return DateNames(count=len(grouped), items=grouped)
 
 
 @router.get("/{day_id}", response_model=DayDetail)

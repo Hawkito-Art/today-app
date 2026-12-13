@@ -37,6 +37,13 @@ class DayList(BaseModel):
     items: list[DaySummary]
 
 
+class DateNames(BaseModel):
+    """Just the names per date: enough to compose a notification."""
+
+    count: int
+    items: dict[str, list[str]]
+
+
 class HealthStatus(BaseModel):
     status: str
     database: str

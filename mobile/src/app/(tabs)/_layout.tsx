@@ -29,6 +29,13 @@ export default function TabsLayout() {
           tabBarIcon: () => <TabIcon glyph="♥" />,
         }}
       />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: 'Ajustes',
+          tabBarIcon: () => <TabIcon glyph="⚙️" />,
+        }}
+      />
     </Tabs>
   );
 }
